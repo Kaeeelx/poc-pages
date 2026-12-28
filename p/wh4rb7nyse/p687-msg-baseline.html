@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><title>687 messages baseline</title></head>
+<body>
+<h1 id="hdr">687 messages baseline</h1>
+<div id="pp-msg-1"></div>
+<div id="pp-msg-2" data-pp-message data-pp-amount="250" data-pp-style-layout="text" data-pp-style-text-color="000000"></div>
+<script src="https://www.paypal.com/sdk/js?client-id=sb&components=messages&currency=USD&buyer-country=US&locale=en_US"></script>
+<script>
+window.__errs = [];
+window.addEventListener('error', function(e){ window.__errs.push(String(e.message||e)); });
+try {
+  paypal.Messages({ amount: 100, currency: 'USD', style: { layout: 'text', text: { size: 12, color: '000000' } }, buyerCountry: 'US' }).render('#pp-msg-1');
+  document.documentElement.dataset.rendered = 'messages-called';
+} catch (e) { document.documentElement.dataset.err = String(e); }
+</script>
+</body></html>
