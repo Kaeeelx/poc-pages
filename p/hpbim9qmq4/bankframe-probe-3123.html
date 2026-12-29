@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><title>bank-frame framebus probe (3.123.2)</title></head>
+<body>
+<h1>3DS v1 bank-frame framebus probe (braintree-web 3.123.2 bank-frame HTML)</h1>
+<p id="status">starting</p>
+<pre id="log" style="white-space:pre-wrap"></pre>
+<script>
+(function () {
+  var CHANNEL = 'ab12cd';
+  var logEl = document.getElementById('log');
+  var statusEl = document.getElementById('status');
+  window.__log = [];
+  window.__events = [];
+  function log(x) { window.__log.push(x); logEl.textContent = window.__log.join('\n'); }
+  var config = {
+    clientConfiguration: {
+      authorization: 'sandbox_abc_xyz',
+      analyticsMetadata: {},
+      gatewayConfiguration: {
+        environment: 'sandbox',
+        merchantId: 'xyz',
+        clientApiUrl: 'https://api.sandbox.braintreegateway.com'
+      }
+    },
+    termUrl: 'https://api.sandbox.braintreegateway.com/merchants/xyz/three_d_secure/authenticate?authorization_fingerprint=probe',
+    acsUrl: 'https://notcardinal.invalid/acs',
+    pareq: '<img src=x onerror=alert(document.domain)>',
+    md: '<script>alert(document.domain)</scr' + 'ipt>',
+    nonce: 'CANARY1851'
+  };
+  window.addEventListener('message', function (ev) {
+    if (typeof ev.data !== 'string' || ev.data.indexOf('/*framebus*/') !== 0) { return; }
+    var payload;
+    try { payload = JSON.parse(ev.data.slice('/*framebus*/'.length)); } catch (e) { return; }
+    window.__events.push({origin: ev.origin, payload: payload, hasSource: !!ev.source});
+    log('RECV origin=' + ev.origin + ' event=' + payload.event + ' reply=' + payload.reply + ' eventData=' + JSON.stringify(payload.eventData));
+    if (payload.event === CHANNEL + ':BUS_CONFIGURATION_REQUEST' && payload.reply && ev.source) {
+      var replyMsg = '/*framebus*/' + JSON.stringify({ event: payload.reply, origin: '*', eventData: config });
+      ev.source.postMessage(replyMsg, '*');
+      log('REPLIED to=' + payload.reply + ' targetOrigin=*');
+      statusEl.textContent = 'replied to BUS_CONFIGURATION_REQUEST';
+    }
+  });
+  log('page loaded at ' + location.href);
+  var f = document.createElement('iframe');
+  f.name = 'probe_' + CHANNEL;
+  f.width = 400;
+  f.height = 400;
+  f.src = 'https://assets.braintreegateway.com/web/3.123.2/html/three-d-secure-bank-frame.min.html?showLoader=false';
+  document.body.appendChild(f);
+  log('iframe added: name=' + f.name + ' src=' + f.src);
+})();
+</script>
+</body>
+</html>
