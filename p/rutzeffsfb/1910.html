@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Attacker destination — seller.temu.com redirect bypass (finding 1910)</title>
+<style>body{font-family:system-ui,sans-serif;margin:3rem auto;max-width:46rem;line-height:1.5}code{background:#eee;padding:.1rem .3rem}</style>
+</head>
+<body>
+<h1>Attacker-controlled page</h1>
+<p>If you reached this page from <code>seller.temu.com</code> after signing in, the post-login
+<code>redirectUrl</code> validator was bypassed: the payload value <code>"\t/&lt;this-host&gt;/1910.html"</code>
+passes module 107122 <code>Iv</code> (whitespace stripped, anchor-normalized to the seller origin) but
+<code>NT</code> prepends <code>/</code> to the original TAB-prefixed value, and the browser URL parser
+removes the TAB, turning <code>/\t/...</code> into the protocol-relative <code>//&lt;this-host&gt;/...</code>.</p>
+<p>This page is the attacker's destination for the open-redirect proof of finding 1910 on seller.temu.com.
+No credentials are requested or collected here.</p>
+<p>Referrer seen by this page: <code id="r"></code></p>
+<script>document.getElementById('r').textContent = document.referrer || '(none)';</script>
+</body>
+</html>
