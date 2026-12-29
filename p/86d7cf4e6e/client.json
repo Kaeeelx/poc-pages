@@ -1,0 +1,9 @@
+{
+  "client_id": "https://kaeeelx.github.io/poc-pages/p/j2tqyga4je/client.json",
+  "client_name": "zzq1614-client",
+  "redirect_uris": ["https://example.invalid/cb"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "scope": "openid email"
+}
