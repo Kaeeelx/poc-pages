@@ -1,0 +1,10 @@
+/* zzq3394: proof stylesheet for finding 3394 — loaded cross-origin into https://www.trendyol.com/ via the tld parameter HTML injection */
+body { --zzq3394-css-injection: applied !important; }
+body::before {
+  content: "zzq3394 PoC: arbitrary external stylesheet loaded into www.trendyol.com via the tld parameter HTML injection";
+  position: fixed; top: 0; left: 0; right: 0; z-index: 2147483647;
+  display: block; padding: 18px 12px;
+  background: #c62828; color: #ffffff;
+  font: 700 22px/1.4 monospace; text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,.5);
+}
