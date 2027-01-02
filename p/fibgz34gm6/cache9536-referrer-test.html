@@ -1,0 +1,11 @@
+<meta name="robots" content="noindex, nofollow">
+<!doctype html>
+<meta charset="utf-8">
+<title>intent 9536 - cache.judge.me widget referrer/window.name test (authorized Judge.me test)</title>
+<p>This page sets window.name and navigates the same tab to the in-scope cache.judge.me widget JSON document, to test whether an attacker-controlled referrer or window.name can reach any client-side sink there. No data is collected.</p>
+<script>
+window.name = 'ZZQ9536NAME_ATTACKER';
+setTimeout(function(){
+  location.href = 'https://cache.judge.me/widgets/shopify/judge-me-demo-store.myshopify.com?html_miracle=1&all_reviews_page=1&reviews_tab=1#zzqhash9536';
+}, 400);
+</script>
